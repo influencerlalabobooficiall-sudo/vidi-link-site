@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidi-Link — Descarregue vídeos e músicas</title>
+<meta name="description" content="Vidi-Link: cole um link, escolha a qualidade e guarde vídeos e músicas no telemóvel. App Android com leitor próprio e navegador integrado.">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root{
+    --verde:#26C4A3; --fundo:#0B1220; --painel:#141B2D; --painel2:#1B2540;
+    --texto:#EAF0FF; --suave:#9AA7C2; --linha:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+  @media(max-width:480px){.brand{font-size:18px}.brand img{width:30px;height:30px}}
+  .brand b{color:var(--verde)}
+  nav a{color:var(--suave);text-decoration:none;font-size:14px;margin-left:18px}
+  nav a:hover{color:var(--texto)}
+  .hero{padding:48px 0 40px;display:grid;gap:36px;align-items:center}
+  @media(min-width:820px){.hero{grid-template-columns:1.15fr .85fr;padding:72px 0 56px}}
+  h1{font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.02em}
+  h1 span{color:var(--verde)}
+  .lead{color:var(--suave);font-size:18px;margin-top:16px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--verde);color:#04221C;font-weight:700;text-decoration:none;padding:15px 24px;border-radius:14px;font-size:16px;box-shadow:0 10px 30px rgba(38,196,163,.25);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--texto);border:1px solid var(--linha);box-shadow:none}
+  .meta{color:var(--suave);font-size:13px;margin-top:14px}
+  .phone{justify-self:center;width:min(270px,70vw);aspect-ratio:9/18.5;border-radius:34px;background:linear-gradient(160deg,var(--painel2),var(--painel));border:1px solid var(--linha);padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .screen{height:100%;border-radius:24px;background:var(--fundo);padding:16px;display:flex;flex-direction:column;gap:10px}
+  .screen .t{font-weight:700;font-size:15px}
+  .screen .t b{color:var(--verde)}
+  .field{background:var(--painel);border:1px solid var(--verde);border-radius:12px;padding:10px 12px;font-size:11px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .abtn{background:var(--verde);color:#04221C;font-weight:700;text-align:center;border-radius:12px;padding:10px;font-size:12px}
+  .opts{display:flex;gap:6px}
+  .chip{flex:1;text-align:center;font-size:11px;padding:7px 0;border-radius:10px;background:var(--painel);color:var(--suave)}
+  .chip.on{background:rgba(38,196,163,.18);color:var(--verde);font-weight:600}
+  .card{background:var(--painel);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center}
+  .thumb{width:46px;height:30px;border-radius:7px;background:linear-gradient(135deg,#2a3a66,#1a2447)}
+  .card i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.18);margin-bottom:6px}
+  section{padding:44px 0;border-top:1px solid var(--linha)}
+  h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.01em;margin-bottom:8px}
+  .sub{color:var(--suave);margin-bottom:26px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .f{background:var(--painel);border:1px solid var(--linha);border-radius:18px;padding:20px}
+  .f .ic{width:40px;height:40px;border-radius:12px;background:rgba(38,196,163,.14);display:grid;place-items:center;margin-bottom:12px}
+  .f h3{font-size:17px;margin-bottom:6px}
+  .f p{color:var(--suave);font-size:14.5px}
+  ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+  ol.steps li{counter-increment:s;background:var(--painel);border:1px solid var(--linha);border-radius:16px;padding:16px 16px 16px 58px;position:relative;color:var(--suave)}
+  ol.steps li b{color:var(--texto)}
+  ol.steps li::before{content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--verde);color:#04221C;font-weight:800;display:grid;place-items:center;font-size:14px}
+  .note{background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.25);border-radius:16px;padding:16px 18px;color:#F3DFA2;font-size:14.5px}
+  details{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--suave);margin-top:10px;font-size:14.5px}
+  .contact{display:flex;flex-wrap:wrap;gap:12px}
+  footer{padding:34px 0 50px;border-top:1px solid var(--linha);color:var(--suave);font-size:13px;text-align:center}
+</style>
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#"><img src="logo.png" width="34" height="34" alt="" style="display:block"><span>Vidi-<b>Link</b></span></a>
+    <nav><a href="#recursos">Recursos</a><a href="#instalar">Instalar</a><a href="#contacto">Contacto</a></nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1>Cole o link.<br><span>Guarde no telemóvel.</span></h1>
+      <p class="lead">O Vidi-Link analisa o link, mostra as opções de qualidade e guarda o vídeo ou a música no seu telemóvel. Tem leitor próprio e navegador integrado.</p>
+      <div class="cta">
+        <a class="btn" id="dl" href="https://github.com/influencerlalabobooficiall-sudo/Vidi-Link-Download/releases/latest/download/Vidi-Link.apk" download="Vidi-Link.apk" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+          Descarregar para Android
+        </a>
+        <a class="btn ghost" href="#instalar">Como instalar</a>
+      </div>
+      <p class="meta">Versão 1.0.2 · cerca de 63 MB · Android 10 ou mais recente</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="t">Vidi-<b>Link</b></div>
+        <div class="field">https://exemplo.com/video…</div>
+        <div class="abtn">Analisar link</div>
+        <div class="opts"><div class="chip on">Vídeo</div><div class="chip">Música</div></div>
+        <div class="opts"><div class="chip">360p</div><div class="chip on">720p</div><div class="chip">1080p</div></div>
+        <div class="card"><div class="thumb"></div><div style="flex:1"><i style="width:80%"></i><i style="width:50%;margin:0"></i></div></div>
+        <div class="abtn" style="margin-top:auto">Descarregar · 720p</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="recursos">
+    <h2>Simples e completo</h2>
+    <p class="sub">Tudo o que precisa para guardar e ver, num só app.</p>
+    <div class="grid">
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26C4A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></div><h3>Cole e escolha</h3><p>Cole o link, toque em Analisar e escolha vídeo ou música, a qualidade e o formato.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26C4A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></div><h3>Leitor próprio</h3><p>Veja vídeos e ouça músicas dentro do app, com fila de reprodução e controlo por deslize de volume e brilho.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26C4A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><h3>Navegador integrado</h3><p>Navegue, e quando houver um vídeo na página o app avisa e deixa escolher o que guardar.</p></div>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <h2>Como instalar</h2>
+    <p class="sub">O app é instalado diretamente, fora da loja. São 4 passos.</p>
+    <ol class="steps">
+      <li><b>Descarregue o ficheiro</b> tocando no botão “Descarregar para Android”. O download começa logo, sem passar por outra página.</li>
+      <li><b>Abra o ficheiro</b> quando o descarregamento acabar (na notificação ou na pasta Transferências).</li>
+      <li><b>Permita a instalação</b>. Se o telemóvel avisar, toque em <b>Definições</b> e ative “Permitir desta fonte”.</li>
+      <li><b>Toque em Instalar</b> e depois em Abrir. Pronto!</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="note"><b>Aviso:</b> descarregue apenas conteúdo que tem o direito de guardar. O Vidi-Link não descarrega vídeos protegidos por DRM, e cada pessoa é responsável pelo uso que faz do app e pelo respeito pelos direitos de autor e pelos termos de cada site.</div>
+  </section>
+
+  <section>
+    <h2>Perguntas frequentes</h2>
+    <p class="sub"></p>
+    <details><summary>É seguro instalar fora da Play Store?</summary><p>Instale apenas a partir desta página ou da página oficial de versões no GitHub. Evite ficheiros enviados por desconhecidos com o mesmo nome.</p></details>
+    <details><summary>Onde ficam os ficheiros guardados?</summary><p>Na pasta Transferências/Vidi-Link do telemóvel e também na Biblioteca do app.</p></details>
+    <details><summary>Um vídeo não descarrega. O que faço?</summary><p>Verifique a internet e tente outra qualidade. Alguns vídeos são privados, têm restrição de idade ou proteção (DRM) e não podem ser descarregados.</p></details>
+    <details><summary>Como atualizo o app?</summary><p>Descarregue a versão mais recente e instale por cima. Os seus ficheiros e a Biblioteca ficam guardados.</p></details>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto e suporte</h2>
+    <p class="sub">Dúvidas, sugestões ou problemas? Fale connosco.</p>
+    <div class="contact">
+      <a class="btn" href="https://wa.me/258858182426" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="mailto:influencerlalabobooficiall@gmail.com">Enviar e-mail</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>© <span id="y"></span> Vidi-Link · Desenvolvido por Enginheiro Sitoi Gastão Enginheiro · Moçambique</footer>
+</div>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
