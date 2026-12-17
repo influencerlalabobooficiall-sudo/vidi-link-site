@@ -52,7 +52,7 @@
   .abtn{background:var(--verde);color:#04221C;font-weight:700;text-align:center;border-radius:12px;padding:10px;font-size:12px}
   .opts{display:flex;gap:6px}
   .chip{flex:1;text-align:center;font-size:11px;padding:7px 0;border-radius:10px;background:var(--painel);color:var(--suave)}
-  .chip.on{background:rgba(38,196,163,.18);color:var(--verde);font-weight:600}
+  .chip.on{background:rgba(139,124,255,.18);color:var(--verde);font-weight:600}
   .card{background:var(--painel);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center}
   .thumb{width:46px;height:30px;border-radius:7px;background:linear-gradient(135deg,#2a3a66,#1a2447)}
   .card i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.18);margin-bottom:6px}
@@ -75,6 +75,23 @@
   details p{color:var(--suave);margin-top:10px;font-size:14.5px}
   .contact{display:flex;flex-wrap:wrap;gap:12px}
   footer{padding:34px 0 50px;border-top:1px solid var(--linha);color:var(--suave);font-size:13px;text-align:center}
+
+  /* Violeta: regras finais para prevalecer sobre o tema antigo */
+  :root{--verde:#8B7CFF;--fundo:#0E0D17;--painel:#171525;--painel2:#211D35;--texto:#F4F1FF;--suave:#B4AEC9;--linha:#332F4A}
+  body{background:#0E0D17;color:#F4F1FF}
+  .brand b,h1 span{color:#8B7CFF}
+  .btn{background:linear-gradient(110deg,#7C5CFF,#B45CFF);color:#fff;box-shadow:0 7px 22px rgba(124,92,255,.16)}
+  .btn.ghost{background:transparent;color:#F4F1FF;border:1px solid #332F4A;box-shadow:none}
+  .phone{width:min(360px,82vw);aspect-ratio:auto;height:auto;padding:10px;border-radius:28px;background:#100F1B;border:1px solid #332F4A;box-shadow:0 22px 55px rgba(0,0,0,.32)}
+  .gallery-screen{display:block;width:100%;height:auto;max-height:580px;object-fit:contain;border-radius:20px;background:#F7F6FC}
+  .gallery-caption{display:flex;justify-content:space-between;align-items:center;margin:10px 3px 0;font-size:14px}
+  .gallery-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 3px 2px}
+  .gallery-tabs button{border:1px solid #332F4A;background:#171525;color:#B4AEC9;border-radius:999px;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer}
+  .gallery-tabs button[aria-pressed=true]{background:rgba(139,124,255,.18);border-color:#8B7CFF;color:#B5A8FF}
+  .trust{color:#D3CDEA;font-size:13px;margin-top:7px}
+  .note{color:#FFB547;border-color:rgba(255,181,71,.25);background:rgba(255,181,71,.07)}
+  @media(max-width:620px){nav a{margin-left:8px;font-size:12px}.phone{max-width:320px}}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -106,15 +123,13 @@
         <button data-screen="0" aria-pressed="true">Início</button><button data-screen="1" aria-pressed="false">Biblioteca</button><button data-screen="2" aria-pressed="false">Explorar</button><button data-screen="3" aria-pressed="false">Cofre</button>
       </div>
     </div>
-  </div>
-  </div>
-  </div>
+
 
   <section id="recursos">
     <h2>Simples e completo</h2>
     <p class="sub">Tudo o que precisa para guardar e ver, num só app.</p>
     <div class="grid">
-      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26C4A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></div><h3>Cole e escolha</h3><p>Cole o link, toque em Analisar e escolha vídeo ou música, a qualidade e o formato.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B7CFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></div><h3>Cole e escolha</h3><p>Cole o link, toque em Analisar e escolha vídeo ou música, a qualidade e o formato.</p></div>
       <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26C4A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></div><h3>Leitor próprio</h3><p>Veja vídeos e ouça músicas dentro do app, com fila de reprodução e controlo por deslize de volume e brilho.</p></div>
       <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26C4A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><h3>Navegador integrado</h3><p>Navegue, e quando houver um vídeo na página o app avisa e deixa escolher o que guardar.</p></div>
     </div>
