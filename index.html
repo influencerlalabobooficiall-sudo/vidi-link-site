@@ -5,8 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vidi-Link — Descarregue vídeos e músicas</title>
 <meta name="description" content="Vidi-Link: cole um link, escolha a qualidade e guarde vídeos e músicas no telemóvel. App Android com leitor próprio e navegador integrado.">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0E0D17">
+<meta property="og:title" content="Vidi-Link — Guarde no telemóvel">
+<meta property="og:description" content="Cole um link, escolha a qualidade e guarde no seu Android. Grátis e sem conta.">
+<meta property="og:image" content="https://vidi-link-site.vercel.app/og-image.svg">
 <style>
+  :root{--verde:#8B7CFF;--fundo:#0E0D17;--painel:#171525;--painel2:#211D35;--texto:#F4F1FF;--suave:#B4AEC9;--linha:#332F4A}
+  .brand b,h1 span{color:#8B7CFF}.btn{background:linear-gradient(110deg,#7C5CFF,#B45CFF);color:#fff;box-shadow:0 7px 22px rgba(124,92,255,.16)}
+  .phone{width:min(360px,82vw);aspect-ratio:auto;height:auto;padding:10px;border-radius:28px;background:#100F1B;border-color:#332F4A;box-shadow:0 22px 55px rgba(0,0,0,.32)}
+  .gallery-screen{display:block;width:100%;height:auto;max-height:580px;object-fit:contain;border-radius:20px;background:#F7F6FC}
+  .gallery-caption{display:flex;justify-content:space-between;align-items:center;margin:10px 3px 0;font-size:14px}
+  .gallery-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 3px 2px}.gallery-tabs button{border:1px solid #332F4A;background:#171525;color:#B4AEC9;border-radius:999px;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer}.gallery-tabs button[aria-pressed=true]{background:rgba(139,124,255,.18);border-color:#8B7CFF;color:#B5A8FF}
+  .trust{color:#D3CDEA;font-size:13px;margin-top:7px}.meta{margin-top:10px}.note{color:#FFB547;border-color:rgba(255,181,71,.25);background:rgba(255,181,71,.07)}
+  @media(max-width:620px){nav a{margin-left:8px;font-size:12px}.phone{max-width:320px}}
+
   :root{
     --verde:#26C4A3; --fundo:#0B1220; --painel:#141B2D; --painel2:#1B2540;
     --texto:#EAF0FF; --suave:#9AA7C2; --linha:rgba(255,255,255,.08);
@@ -64,12 +76,12 @@
   .contact{display:flex;flex-wrap:wrap;gap:12px}
   footer{padding:34px 0 50px;border-top:1px solid var(--linha);color:var(--suave);font-size:13px;text-align:center}
 </style>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="#"><img src="logo.png" width="34" height="34" alt="" style="display:block"><span>Vidi-<b>Link</b></span></a>
+    <a class="brand" href="#"><img src="logo-violet.svg" width="34" height="34" alt="" style="display:block"><span>Vidi-<b>Link</b></span></a>
     <nav><a href="#recursos">Recursos</a><a href="#instalar">Instalar</a><a href="#contacto">Contacto</a></nav>
   </header>
 
@@ -85,19 +97,17 @@
         </a>
         <a class="btn ghost" href="#instalar">Como instalar</a>
       </div>
-      <p class="meta">Versão 1.0.4 · cerca de 66 MB · Android 10 ou mais recente</p>
+      <p class="meta" id="release-meta">A obter a versão mais recente…</p><p class="trust">Grátis · Sem conta · Android 10+</p><p class="meta" id="release-hash" style="font-size:11px;overflow-wrap:anywhere"></p>
     </div>
-    <div class="phone" aria-hidden="true">
-      <div class="screen">
-        <div class="t">Vidi-<b>Link</b></div>
-        <div class="field">https://exemplo.com/video…</div>
-        <div class="abtn">Analisar link</div>
-        <div class="opts"><div class="chip on">Vídeo</div><div class="chip">Música</div></div>
-        <div class="opts"><div class="chip">360p</div><div class="chip on">720p</div><div class="chip">1080p</div></div>
-        <div class="card"><div class="thumb"></div><div style="flex:1"><i style="width:80%"></i><i style="width:50%;margin:0"></i></div></div>
-        <div class="abtn" style="margin-top:auto">Descarregar · 720p</div>
+    <div class="phone" aria-label="Capturas reais do Vidi-Link">
+      <img class="gallery-screen" id="gallery-image" src="assets/screen-home.webp" alt="Ecrã Início do Vidi-Link">
+      <div class="gallery-caption"><strong id="gallery-title">Início</strong><span id="gallery-count">1 / 4</span></div>
+      <div class="gallery-tabs" aria-label="Escolher ecrã">
+        <button data-screen="0" aria-pressed="true">Início</button><button data-screen="1" aria-pressed="false">Biblioteca</button><button data-screen="2" aria-pressed="false">Explorar</button><button data-screen="3" aria-pressed="false">Cofre</button>
       </div>
     </div>
+  </div>
+  </div>
   </div>
 
   <section id="recursos">
@@ -146,6 +156,11 @@
 
   <footer>© <span id="y"></span> Vidi-Link · Desenvolvido por Enginheiro Sitoi Gastão Enginheiro · Moçambique</footer>
 </div>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const gallery=[['Início','assets/screen-home.webp'],['Biblioteca','assets/screen-library.webp'],['Explorar','assets/screen-explore.webp'],['Cofre','assets/screen-vault.webp']];
+document.querySelectorAll('.gallery-tabs button').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.screen);document.getElementById('gallery-image').src=gallery[i][1];document.getElementById('gallery-image').alt='Ecrã '+gallery[i][0]+' do Vidi-Link';document.getElementById('gallery-title').textContent=gallery[i][0];document.getElementById('gallery-count').textContent=(i+1)+' / 4';document.querySelectorAll('.gallery-tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));}));
+fetch('https://api.github.com/repos/influencerlalabobooficiall-sudo/Vidi-Link-Download/releases/latest').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{const a=(d.assets||[]).find(x=>x.name==='Vidi-Link.apk');document.getElementById('release-meta').textContent='Versão '+(d.tag_name||d.name)+(a?' · '+(a.size/1000000).toFixed(1).replace('.',',')+' MB':'')+' · Android 10 ou mais recente';if(a&&a.digest)document.getElementById('release-hash').textContent='SHA-256: '+a.digest.replace('sha256:','');}).catch(()=>{document.getElementById('release-meta').textContent='Android 10 ou mais recente · Consulte a versão mais recente no GitHub.'});
+</script>
 </body>
 </html>
