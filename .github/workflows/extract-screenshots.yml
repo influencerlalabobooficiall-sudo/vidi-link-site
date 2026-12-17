@@ -1,0 +1,34 @@
+name: Extract Vidi-Link screenshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/extract-screenshots.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract original PNG screenshots
+        run: |
+          mkdir -p /tmp/vidilink
+          unzip -o assets/Vidi-Link-capturas-alta-resolucao.zip -d /tmp/vidilink
+          find /tmp/vidilink -type f -iname '*.png' -print
+          for name in screen-home screen-library screen-explore screen-vault; do
+            src="$(find /tmp/vidilink -type f -iname "${name}.png" -print -quit)"
+            test -n "$src"
+            cp "$src" "assets/${name}.png"
+          done
+          file assets/screen-*.png
+      - name: Commit extracted screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/screen-home.png assets/screen-library.png assets/screen-explore.png assets/screen-vault.png
+          git commit -m "Add original high-resolution Vidi-Link screenshots"
+          git push
